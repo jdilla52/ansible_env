@@ -33,6 +33,7 @@
       - terraform
       - tmux
       - tree
+      - taplo
       - vault
       - wget
       - zsh
@@ -45,12 +46,11 @@
 - name: Installing Homebrew Cask Packages
   homebrew_cask:
     name:
-#      - docker
-#      - clion
+      - docker
       - iterm2
       - jetbrains-toolbox
       - spotify
-#      - visual-studio-code
+      - visual-studio-code
     state: present
   register: result
   until: result is successful
