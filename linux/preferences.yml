@@ -1,0 +1,14 @@
+---
+- name: Create user config path
+  ansible.builtin.file:
+    path: "{{ tools_home }}/.config"
+    state: directory
+
+- name: Seed missing settings without replacing existing files
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/linux/preferences/"
+    dest: "{{ tools_home }}/.config/"
+    force: false
+    mode: '0600'
+    directory_mode: '0700'
+  when: not ansible_check_mode

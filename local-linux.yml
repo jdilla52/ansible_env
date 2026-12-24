@@ -1,0 +1,51 @@
+---
+- name: Load Linux package manifest
+  ansible.builtin.include_vars: linux/packages.yml
+  tags: always
+
+- name: Require the supported desktop and an unprivileged login
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.distribution == 'Ubuntu'
+      - ansible_facts.distribution_version is version('26.10', '>=')
+      - ansible_facts.architecture == 'x86_64'
+      - ansible_facts.user_uid | int != 0
+    fail_msg: Run as a regular Ubuntu 26.10+ x86-64 desktop user with -K for system tasks.
+  tags: always
+
+- name: Prepare user application paths
+  ansible.builtin.file:
+    path: "{{ tools_home }}/{{ item }}"
+    state: directory
+  loop: [.local/bin, .local/share/applications, .local/opt, .cache/ansible-env]
+  tags: always
+
+- name: Install system packages
+  ansible.builtin.import_tasks: linux/system.yml
+  tags: system
+
+- name: Install Rust tooling
+  ansible.builtin.import_tasks: linux/rust.yml
+  tags: rust
+
+- name: Install language and assistant CLIs
+  ansible.builtin.import_tasks: linux/languages.yml
+  tags: languages
+
+- name: Install portable tools
+  ansible.builtin.include_tasks:
+    file: linux/artifact.yml
+    apply:
+      tags: "{{ tool.group }}"
+  loop: "{{ artifacts | default([]) }}"
+  loop_control:
+    loop_var: tool
+    label: "{{ tool.name }}"
+  when:
+    - "'all' in ansible_run_tags or tool.group in ansible_run_tags"
+    - tool.group not in ansible_skip_tags
+  tags: [jetbrains, cloud, desktop]
+
+- name: Seed portable editor and terminal preferences
+  ansible.builtin.import_tasks: linux/preferences.yml
+  tags: preferences

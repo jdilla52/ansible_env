@@ -1,0 +1,8 @@
+[
+  {
+    "bindings": {
+      "ctrl-{": "pane::GoBack",
+      "ctrl-}": "pane::GoForward"
+    }
+  }
+]

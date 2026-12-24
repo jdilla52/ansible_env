@@ -1,0 +1,115 @@
+Guide|dev help|Search commands and shortcuts. Use Alt+H to search from the prompt.
+Guide|dev help --list|List commands with an optional query.
+Rust|dev check|Check the current workspace or supply a package name.
+Rust|dev unit|Run library unit tests. Add a package name and optional test filter.
+Rust|dev test|Run nextest for the workspace or a named package.
+Rust|dev verify|Check formatting, strict Clippy and tests.
+Rust|dev watch|Watch the current crate with Bacon.
+Rust|dev cov|Generate and open an HTML coverage report.
+Rust|cargo build|Compile the current project.
+Rust|cargo run|Run the default binary.
+Rust|cargo fmt --check|Check formatting.
+Rust|cargo clippy --all-targets|Lint tests and examples too.
+Rust|cargo doc --no-deps --open|Open local documentation.
+Rust|cargo nextest run|Run tests with process isolation.
+Rust|cargo tree|Explore dependencies.
+Rust|cargo expand|Inspect macro expansion.
+Rust|cargo audit|Scan locked dependencies for advisories.
+Rust|cargo outdated|Review available dependency updates.
+Rust|cargo bloat --help|Inspect compiled size.
+Rust|cargo binstall --help|Install precompiled Rust tools.
+Rust|rustup show|Inspect installed toolchains.
+Rust|sccache --show-stats|Inspect compiler cache statistics.
+Rust|samply --help|Profile an executable.
+Rust|cargo flamegraph --help|Profile with flame graphs.
+Rust|rerun|Open the visualization viewer.
+Rust|rustrover .|Open this directory in RustRover.
+Editor|jetbrains-toolbox|Manage JetBrains tools.
+Editor|zed .|Open this directory in Zed.
+Editor|hx|Open Helix.
+Editor|nvim|Open Neovim.
+Debug|rust-gdb|Open GDB with Rust support.
+Debug|lldb|Open LLDB.
+Files|dev files|Browse with Yazi.
+Files|fd -e rs|Find Rust files.
+Files|rg -n 'fn main' -t rust|Find Rust entry points.
+Files|bat Cargo.toml|View the manifest with syntax highlighting.
+Files|zi|Choose a recent directory with zoxide.
+Files|dev disk|Inspect build outputs and package caches.
+History|atuin stats|Summarize local shell history.
+History|abbr --show|List all Fish abbreviations.
+History|fish --private|Start a private shell.
+Git|dev git|Open LazyGit.
+Git|git status --short --branch|Review working changes.
+Git|git diff --staged|Review staged changes.
+Git|git log --oneline --graph --decorate|Browse commit history.
+Git|gh auth status|Check GitHub authentication.
+Git|gh pr status|Check pull requests.
+Docker|sudo docker system df|Inspect Docker disk usage.
+Docker|sudo docker ps|List running containers.
+Docker|sudo docker compose ps|Show Compose services.
+Docker|docker buildx version|Check Buildx.
+Cloud|aws configure list-profiles|List AWS profiles.
+Cloud|aws sts get-caller-identity|Check the current AWS identity.
+Cloud|aws login|Sign into AWS.
+Cloud|kubectl config get-contexts|List Kubernetes contexts.
+Cloud|kubectl get pods -A|List Kubernetes pods across namespaces.
+Cloud|k9s --readonly|Open Kubernetes in read-only mode.
+Cloud|stern --help|Filter Kubernetes logs.
+Cloud|terraform validate|Validate local Terraform configuration.
+Cloud|terraform state list|List Terraform resources.
+Cloud|argocd app list|Review Argo CD applications.
+Cloud|argo list|Review Argo Workflows.
+Cloud|tiger auth status|Check Timescale sign-in.
+Cloud|tiger auth login|Sign into Timescale.
+Cloud|pgcli --help|Connect to PostgreSQL.
+Network|tailscale status|Inspect VPN connectivity.
+Network|tailscale systray|Start the VPN tray.
+Network|rustdesk|Open RustDesk.
+Apps|ntn login|Sign into Notion.
+Apps|ntn whoami|Check the Notion workspace.
+Apps|codex|Start Codex.
+Apps|claude|Start Claude Code.
+Apps|herdr|Open Herdr.
+Apps|meshlab|Open MeshLab.
+Python|uv sync|Install project dependencies.
+Python|uv run pytest|Run Python tests.
+Python|ruff check|Check Python code.
+Python|ruff format --check|Check Python formatting.
+JS|npm ci|Replace dependencies from the current lockfile.
+JS|npm run dev|Start a development server.
+JS|npm test|Run tests.
+JS|npm run build|Build the current package.
+JS|npm run typecheck|Run the project typecheck script.
+JS|dprint check|Check formatting.
+Keys|Alt+H|Search commands and insert a selection.
+Keys|Ctrl+T|Search files with a syntax-highlighted preview.
+Keys|Alt+C|Jump to a folder.
+Keys|Ctrl+R|Search Fish history.
+Keys|Alt+R|Search Atuin history.
+Keys|Ctrl+B|Zed Go to definition under the cursor.
+Keys|Ctrl+Alt+B|Zed Jump to the implementation.
+Keys|Ctrl+Shift+[|Zed Navigate back. Also Ctrl+Alt+Left.
+Keys|Ctrl+Shift+]|Zed Navigate forward. Also Ctrl+Alt+Right.
+Keys|Ctrl+Alt+H|Zed Explore call hierarchy. Repeat to switch incoming and outgoing calls.
+Keys|Alt+F7|Zed Find all references to a symbol.
+Keys|Ctrl+Q|Zed Show hover documentation.
+Keys|Ctrl+N|Zed Search workspace symbols.
+Keys|Ctrl+F12|Zed Show file outline.
+Keys|Ctrl+Shift+N|Zed Find a file by name.
+Keys|Shift+F6|Zed Rename a symbol across the project.
+Keys|Alt+Enter|Zed Show quick fixes and code actions.
+Keys|Shift Shift|Zed Open the command palette.
+Keys|Alt+F12|Zed Toggle the terminal panel.
+Keys|Shift+F10|Zed Open the task picker for tests and checks.
+Keys|Ctrl+F8|Debug Zed toggle breakpoint on the current line.
+Keys|Shift+F9|Debug Start debugging in Zed.
+Keys|F7|Debug Zed step into the function call.
+Keys|F8|Debug Zed step over the current line.
+Keys|Shift+F8|Debug Zed step out of the current function.
+Keys|F9|Debug Zed resume execution to the next breakpoint.
+Keys|Ctrl+F2|Debug Zed stop debugger.
+Rust|dev clean|Append a package name to preview reclaimable space without deleting files.
+Rust|dev boost check|Temporarily request performance mode on external power.
+System|dev power|Show the active system power profile when available.
+Files|rfind|Append a search pattern to preview matching source lines in Zed.

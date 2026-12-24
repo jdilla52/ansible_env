@@ -1,0 +1,7 @@
+[
+  {"label":"Rust · Check active crate","command":"cargo check --all-targets","cwd":"$ZED_DIRNAME"},
+  {"label":"Rust · Test active crate","command":"cargo nextest run","cwd":"$ZED_DIRNAME"},
+  {"label":"Rust · Clippy active crate","command":"cargo clippy --all-targets -- -D warnings","cwd":"$ZED_DIRNAME"},
+  {"label":"Rust · Watch active crate","command":"bacon clippy","cwd":"$ZED_DIRNAME"},
+  {"label":"Rust · Local docs","command":"cargo doc --no-deps --open","cwd":"$ZED_DIRNAME"}
+]

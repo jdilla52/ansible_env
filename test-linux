@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Exercise the portable defaults without touching the real home or any accounts.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}" CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+./deploy-linux --syntax-check
+./deploy-linux --tags preferences -e "tools_home=$tmp"
+echo '# preserve local edits' >> "$tmp/.config/ghostty/config.ghostty"
+./deploy-linux --tags preferences -e "tools_home=$tmp" | grep 'changed=0 .*failed=0'
+grep -q 'preserve local edits' "$tmp/.config/ghostty/config.ghostty"
+export HOME="$tmp" XDG_CONFIG_HOME="$tmp/.config" XDG_DATA_HOME="$tmp/.local/share"
+export XDG_CACHE_HOME="$tmp/.cache" XDG_STATE_HOME="$tmp/.local/state"
+cd "$tmp"
+for file in .config/zed/*.json; do jq empty "$file"; done
+for file in .config/fish/*/*.fish; do fish -n "$file"; done
+fish -lic '
+    bind alt-h; or exit 1
+    bind ctrl-r; or exit 1
+    bind alt-r; or exit 1
+    dev help --list rust | grep -q "dev unit"; or exit 1
+    dev aws | grep -q "get-caller-identity"; or exit 1
+    cargo new --offline --vcs none --lib smoke; or exit 1
+    cd smoke
+    dev check; and dev unit smoke; and dev test; and dev verify; and dev clean smoke
+'

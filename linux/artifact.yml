@@ -1,0 +1,89 @@
+---
+- name: "Inspect {{ tool.name }}"
+  ansible.builtin.stat:
+    path: "{{ tools_home }}/.local/bin/{{ tool.name }}"
+    follow: false
+  register: existing
+
+- name: "Install {{ tool.name }} without replacing unmanaged commands"
+  vars:
+    root: "{{ tools_home }}/.local/opt/{{ tool.name }}-{{ tool.sha256[:12] }}"
+    cache: "{{ tools_home }}/.cache/ansible-env/{{ tool.url | basename }}"
+    binary: "{{ root }}/{{ tool.exe | default(tool.name) }}"
+  when: >-
+    not existing.stat.exists or
+    (existing.stat.islnk | default(false) and
+    (existing.stat.lnk_source | default('')).startswith(tools_home + '/.local/opt/' + tool.name + '-'))
+  block:
+    - name: Prepare versioned installation
+      ansible.builtin.file:
+        path: "{{ root }}"
+        state: directory
+        mode: '0755'
+
+    - name: Check completed installation
+      ansible.builtin.stat:
+        path: "{{ root }}/.ready"
+      register: ready
+
+    - name: Download verified upstream release
+      ansible.builtin.get_url:
+        url: "{{ tool.url }}"
+        dest: "{{ cache }}"
+        checksum: "sha256:{{ tool.sha256 }}"
+        mode: '0600'
+        timeout: 120
+      when: not ready.stat.exists and not ansible_check_mode
+
+    - name: Extract release
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ cache }}"
+        dest: "{{ root }}"
+      when: tool.exe is defined and not ready.stat.exists and not ansible_check_mode
+
+    - name: Install single executable
+      ansible.builtin.copy:
+        remote_src: true
+        src: "{{ cache }}"
+        dest: "{{ binary }}"
+        mode: '0755'
+      when: tool.exe is undefined and not tool.gzip | default(false) and not ready.stat.exists and not ansible_check_mode
+
+    - name: Expand gzip executable
+      ansible.builtin.shell: |
+        gzip -dc -- {{ cache | quote }} > {{ binary | quote }} && chmod 0755 {{ binary | quote }}
+      when: tool.gzip | default(false) and not ready.stat.exists and not ansible_check_mode
+
+    - name: Verify executable
+      ansible.builtin.command:
+        argv: [/usr/bin/test, -x, "{{ binary }}"]
+      changed_when: false
+
+    - name: Record completed install
+      ansible.builtin.copy:
+        dest: "{{ root }}/.ready"
+        content: "{{ tool.sha256 }}"
+        mode: '0600'
+      when: not ansible_check_mode
+
+    - name: Link command
+      ansible.builtin.file:
+        src: "{{ binary }}"
+        dest: "{{ tools_home }}/.local/bin/{{ tool.name }}"
+        state: link
+      when: not ansible_check_mode
+
+    - name: Register application menu entry
+      ansible.builtin.copy:
+        dest: "{{ tools_home }}/.local/share/applications/ansible-env-{{ tool.name }}.desktop"
+        mode: '0644'
+        content: |
+          [Desktop Entry]
+          Type=Application
+          Name={{ tool.title }}
+          Exec="{{ binary }}" %F
+          Icon={{ root }}/{{ tool.icon }}
+          Terminal=false
+          Categories=Development;IDE;
+      when: tool.title is defined and not ansible_check_mode

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "$(uname -s)" != Linux ] || [ "$(id -u)" -eq 0 ]; then
+    echo 'Run as a regular Linux user. Pass -K for the system package tasks.' >&2
+    exit 1
+fi
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+if ! command -v uv >/dev/null; then
+    echo 'Install uv first with sudo apt install uv' >&2
+    exit 1
+fi
+exec uv tool run --from ansible-core==2.21.7 ansible-playbook \
+    -i localhost, -e ansible_python_interpreter=/usr/bin/python3 main.yml "$@"

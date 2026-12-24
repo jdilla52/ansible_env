@@ -1,0 +1,80 @@
+---
+tools_home: "{{ ansible_facts.user_dir }}"
+artifacts:
+  - name: jetbrains-toolbox
+    group: jetbrains
+    title: JetBrains Toolbox
+    url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348.tar.gz
+    sha256: dfeb91f2ac63c2aa660fc0cf8d6a815006a978b3ad2ea43473f5a89ce0d6f734
+    exe: jetbrains-toolbox-3.10.1.90348/bin/jetbrains-toolbox
+    icon: jetbrains-toolbox-3.10.1.90348/bin/toolbox.svg
+  - name: rustrover
+    group: jetbrains
+    title: RustRover
+    url: https://download.jetbrains.com/rustrover/RustRover-2026.3.3.tar.gz
+    sha256: 58d2f7339fcdf15d5a3fe46419364aadf7812e951a7b8822cca047b36efc0792
+    exe: RustRover-2026.3.3/bin/rustrover
+    icon: RustRover-2026.3.3/bin/rustrover.svg
+  - name: zed
+    group: desktop
+    title: Zed
+    url: https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-x86_64.tar.gz
+    sha256: 6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba
+    exe: zed.app/bin/zed
+    icon: zed.app/share/icons/hicolor/512x512/apps/zed.png
+  - name: hx
+    group: desktop
+    url: https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz
+    sha256: 3f08e63ecd388fff657ad39722f88bb03dcf326f1f2da2700d99e1dc40ab2e8b
+    exe: helix-25.07.1-x86_64-linux/hx
+  - name: herdr
+    group: desktop
+    url: https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64
+    sha256: 14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d
+  - name: vicinae
+    group: desktop
+    url: https://github.com/vicinaehq/vicinae/releases/download/v0.31.2/Vicinae-x86_64.AppImage
+    sha256: 187de8fa655a67d989ed9076df41a99306cb644ebcbdfdd90f0eefd6d0232b51
+  - name: kubectl
+    group: cloud
+    url: https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl
+    sha256: 1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd
+  - name: argocd
+    group: cloud
+    url: https://github.com/argoproj/argo-cd/releases/download/v3.6.7/argocd-linux-amd64
+    sha256: ba0626c66c1edb9f2e0b19ed3bae641c9994c915abb586e3ff226a58bd19034b
+  - name: argo
+    group: cloud
+    url: https://github.com/argoproj/argo-workflows/releases/download/v4.1.8/argo-linux-amd64.gz
+    sha256: a7932add1d2b5b6f709fb0ac295a9759aab801efe4222ff3cfe53ffbaee7e28e
+    gzip: true
+  - name: terraform
+    group: cloud
+    url: https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip
+    sha256: c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510
+    exe: terraform
+  - name: k9s
+    group: cloud
+    url: https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz
+    sha256: 5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d
+    exe: k9s
+  - name: tiger
+    group: cloud
+    url: https://github.com/timescale/tiger-cli/releases/download/v0.31.0/tiger-cli_Linux_x86_64.tar.gz
+    sha256: 9f4780483536b7388f19b4415c128d34c8b0ca769e587d7a978e808e10159aa9
+    exe: tiger
+  - name: stern
+    group: cloud
+    url: https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_linux_amd64.tar.gz
+    sha256: 03729b01a8fcfab25f6ea53389bd38bc37400ff86d90cd2dcda541f248cf843e
+    exe: stern
+
+desktop_debs:
+  - url: https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-x86_64.deb
+    sha256: 42f27e20e6adcb8652e5177a46a2cee10e7693e7d74894b5b6043da07ffb2a88
+  - url: https://github.com/kubernetes-sigs/headlamp/releases/download/v0.47.0/headlamp_0.47.0-1_amd64.deb
+    sha256: 03d2f1be82b175a36241ff944e58efd0e9d15f116f84ff27a07967b310476470
+  - url: https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-unknown-linux-gnu.deb
+    sha256: 331d6247c0a0fd549f14cd599a928a529b8b22eded1bb1f61a518376c7621b45
+  - url: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb
+    sha256: 351ad84e10042e061170287ef5332c9fd8d2c8a41596441ea1fefbc452f4f26f

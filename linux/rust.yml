@@ -1,0 +1,32 @@
+---
+- name: Provision user Rust toolchain
+  environment:
+    PATH: "{{ tools_home }}/.cargo/bin:{{ tools_home }}/.local/bin:{{ ansible_facts.env.PATH }}"
+  block:
+    - name: Install stable Rust with editor and lint components
+      ansible.builtin.command:
+        cmd: rustup toolchain install stable --profile minimal --component rustfmt,clippy,rust-analyzer,rust-src,llvm-tools-preview --no-self-update
+      register: rust_install
+      changed_when: "'installed' in rust_install.stdout or 'updated' in rust_install.stdout or 'installing component' in rust_install.stderr"
+
+    - name: Bootstrap Cargo binary installer
+      ansible.builtin.command:
+        cmd: cargo +stable install --locked cargo-binstall --version 1.31.0
+        creates: "{{ tools_home }}/.cargo/bin/cargo-binstall"
+
+    - name: Install Rust development and profiling tools
+      ansible.builtin.command:
+        cmd: "cargo +stable binstall --no-confirm --locked {{ item.crate }}@{{ item.version }}"
+        creates: "{{ tools_home }}/.cargo/bin/{{ item.bin | default(item.crate) }}"
+      loop:
+        - {crate: cargo-nextest, version: '0.9.154'}
+        - {crate: cargo-audit, version: '0.23.0'}
+        - {crate: cargo-bloat, version: '0.12.1'}
+        - {crate: cargo-expand, version: '1.0.130'}
+        - {crate: cargo-llvm-cov, version: '0.9.4'}
+        - {crate: cargo-outdated, version: '0.20.0'}
+        - {crate: flamegraph, version: '0.6.15', bin: cargo-flamegraph}
+        - {crate: samply, version: '0.13.1'}
+        - {crate: sccache, version: '0.22.0'}
+        - {crate: bacon, version: '3.27.0'}
+        - {crate: rerun-cli, version: '0.34.1', bin: rerun}

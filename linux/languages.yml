@@ -1,0 +1,23 @@
+---
+- name: Install Python command-line tools in isolated environments
+  ansible.builtin.command:
+    cmd: "uv tool install {{ item.name }}=={{ item.version }}"
+    creates: "{{ tools_home }}/.local/bin/{{ item.name }}"
+  loop:
+    - {name: ruff, version: '0.14.6'}
+    - {name: pgcli, version: '4.7.1'}
+
+- name: Install development CLIs in the user prefix
+  ansible.builtin.command:
+    argv: [npm, install, --no-audit, --fetch-timeout=60000, --global, --prefix, "{{ tools_home }}/.local", "{{ item.package }}"]
+    creates: "{{ tools_home }}/.local/bin/{{ item.bin }}"
+  loop:
+    - {bin: dprint, package: 'dprint@0.67.2'}
+    - {bin: codex, package: '@openai/codex@0.180.0'}
+    - {bin: claude, package: '@anthropic-ai/claude-code@2.1.357'}
+    - {bin: ntn, package: 'ntn@0.23.38'}
+    - {bin: yarn, package: yarn@1}
+    - {bin: eslint, package: eslint}
+    - {bin: tsc, package: typescript}
+    - {bin: typescript-language-server, package: typescript-language-server@6.1.0}
+    - {bin: ts-node, package: ts-node}

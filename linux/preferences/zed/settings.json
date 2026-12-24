@@ -1,0 +1,145 @@
+{
+  "terminal": {
+    "shell": {
+      "program": "/usr/bin/fish"
+    },
+    "font_family": "JetBrains Mono",
+    "font_size": 13,
+    "dock": "bottom"
+  },
+  "languages": {
+    "Rust": {
+      "format_on_save": "on",
+      "formatter": "language_server",
+      "inlay_hints": {
+        "enabled": true,
+        "show_parameter_hints": false
+      },
+      "show_edit_predictions": false,
+      "semantic_tokens": "combined"
+    }
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": {
+          "command": "clippy",
+          "workspace": false,
+          "allTargets": true
+        },
+        "cargo": {
+          "buildScripts": {
+            "enable": true
+          },
+          "targetDir": true,
+          "extraEnv": {
+            "CARGO_BUILD_JOBS": "4"
+          }
+        },
+        "procMacro": {
+          "enable": true
+        },
+        "inlayHints": {
+          "chainingHints": {
+            "enable": false
+          }
+        },
+        "cachePriming": {
+          "numThreads": 4
+        }
+      }
+    }
+  },
+  "base_keymap": "JetBrains",
+  "theme": "One Dark",
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 14,
+  "ui_font_size": 15,
+  "show_whitespaces": "selection",
+  "highlight_current_line": "all",
+  "vertical_scroll_margin": 5,
+  "show_wrap_guides": true,
+  "wrap_guides": [
+    100
+  ],
+  "project_panel": {
+    "folder_indicator": "icon",
+    "dock": "left",
+    "default_width": 270,
+    "git_status": true,
+    "file_icons": true
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true
+  },
+  "indent_guides": {
+    "enabled": true
+  },
+  "breadcrumbs": {
+    "show_breadcrumbs": true
+  },
+  "experimental.theme_overrides": {
+    "background": "#2b2d30",
+    "panel.background": "#2b2d30",
+    "editor.background": "#1e1f22",
+    "editor.gutter.background": "#1e1f22",
+    "editor.active_line.background": "#26282e",
+    "editor.foreground": "#bcbec4",
+    "terminal.background": "#1e1f22",
+    "syntax": {
+      "keyword": {
+        "color": "#cf8e6d"
+      },
+      "string": {
+        "color": "#6aab73"
+      },
+      "number": {
+        "color": "#2aacb8"
+      },
+      "comment": {
+        "color": "#7a7e85"
+      },
+      "function": {
+        "color": "#56a8f5"
+      },
+      "type": {
+        "color": "#9CC9F5"
+      },
+      "property": {
+        "color": "#c77dbb"
+      },
+      "attribute": {
+        "color": "#b3ae60"
+      },
+      "constant": {
+        "color": "#c77dbb"
+      },
+      "function.method": {
+        "color": "#56A8F5"
+      },
+      "function.macro": {
+        "color": "#B3AE60"
+      },
+      "constructor": {
+        "color": "#C9A9F5"
+      },
+      "variable.parameter": {
+        "color": "#E4BA79"
+      }
+    }
+  },
+  "auto_install_extensions": {
+    "terraform": true,
+    "sql": true,
+    "dockerfile": true,
+    "docker-compose": true,
+    "fish": true,
+    "json5": true,
+    "ansible": true,
+    "github-actions": true,
+    "jetbrains-new-ui-icons": true,
+    "material-icon-theme": true
+  },
+  "icon_theme": "Material Icon Theme"
+}

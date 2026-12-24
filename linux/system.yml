@@ -1,0 +1,153 @@
+---
+- name: Provision Ubuntu packages
+  become: true
+  block:
+    - name: Install toolchains, terminal, desktop and container packages
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+        state: present
+        fail_on_autoremove: true
+        name:
+          - ca-certificates
+          - curl
+          - git
+          - git-lfs
+          - git-delta
+          - gh
+          - jq
+          - unzip
+          - xz-utils
+          - zstd
+          - age
+          - fish
+          - ghostty
+          - fonts-jetbrains-mono
+          - tmux
+          - neovim
+          - fzf
+          - ripgrep
+          - fd-find
+          - bat
+          - zoxide
+          - atuin
+          - lazygit
+          - build-essential
+          - cmake
+          - pkg-config
+          - protobuf-compiler
+          - libssl-dev
+          - libclang-dev
+          - clang
+          - clang-format
+          - mold
+          - lldb
+          - gdb
+          - valgrind
+          - rustup
+          - python3-venv
+          - python3-debian
+          - uv
+          - nodejs
+          - npm
+          - awscli
+          - docker.io
+          - docker-buildx
+          - docker-compose-v2
+          - meshlab
+          - libfuse2t64
+          - libxi6
+          - libxrender1
+          - libxtst6
+          - libxss1
+          - libgtk-3-0t64
+          - libasound2t64
+          - libayatana-appindicator3-1
+          - libvulkan1
+          - libheif-dev
+          - libavcodec-dev
+          - libavformat-dev
+          - libswscale-dev
+          - liblcms2-dev
+
+    - name: Install Tailscale repository key
+      ansible.builtin.get_url:
+        url: "https://pkgs.tailscale.com/stable/ubuntu/{{ ansible_facts.distribution_release }}.noarmor.gpg"
+        checksum: sha256:3e03dacf222698c60b8e2f990b809ca1b3e104de127767864284e6c228f1fb39
+        dest: /usr/share/keyrings/tailscale-archive-keyring.gpg
+        mode: '0644'
+      when: not ansible_check_mode
+
+    - name: Register signed Tailscale repository on new installations
+      ansible.builtin.deb822_repository:
+        name: tailscale
+        types: [deb]
+        uris: https://pkgs.tailscale.com/stable/ubuntu
+        suites: "{{ ansible_facts.distribution_release }}"
+        components: [main]
+        signed_by: /usr/share/keyrings/tailscale-archive-keyring.gpg
+      when: not ansible_check_mode and not ('/etc/apt/sources.list.d/tailscale.list' is file)
+      register: vpn_repo
+
+    - name: Install VPN client
+      ansible.builtin.apt:
+        name: tailscale
+        update_cache: "{{ vpn_repo is changed }}"
+        state: present
+      when: not ansible_check_mode
+
+    - name: Enable container engine and VPN services
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop: [docker, tailscaled]
+      when: not ansible_check_mode
+
+    - name: Cache verified Debian packages in a root-owned directory
+      ansible.builtin.get_url:
+        url: "{{ item.url }}"
+        checksum: "sha256:{{ item.sha256 }}"
+        dest: "/var/cache/apt/archives/{{ item.url | basename }}"
+        mode: '0644'
+        timeout: 120
+      loop: "{{ desktop_debs }}"
+      when: not ansible_check_mode
+
+    - name: Install verified desktop applications
+      ansible.builtin.apt:
+        deb: "/var/cache/apt/archives/{{ item.url | basename }}"
+        allow_downgrade: false
+        fail_on_autoremove: true
+      loop: "{{ desktop_debs }}"
+      when: not ansible_check_mode
+
+- name: Expose conventional command names on Ubuntu
+  ansible.builtin.file:
+    state: link
+    src: "/usr/bin/{{ item.src }}"
+    dest: "{{ tools_home }}/.local/bin/{{ item.name }}"
+  loop:
+    - {name: bat, src: batcat}
+    - {name: fd, src: fdfind}
+  when:
+    - not ansible_check_mode
+    - "('/usr/bin/' + item.src) is file"
+    - "not (tools_home + '/.local/bin/' + item.name) is exists"
+
+- name: Provide application menu shortcuts
+  ansible.builtin.copy:
+    dest: "{{ tools_home }}/.local/share/applications/{{ item.file }}.desktop"
+    force: false
+    mode: '0644'
+    content: |
+      [Desktop Entry]
+      Type=Application
+      Name={{ item.name }}
+      Exec={{ item.command }}
+      Icon={{ item.icon }}
+      Categories=Network;
+      Terminal=false
+  loop:
+    - {file: tailscale-tray, name: Tailscale, command: '/usr/bin/tailscale systray', icon: network-vpn}
+    - {file: notion-web, name: Notion, command: 'xdg-open https://www.notion.so/', icon: web-browser}

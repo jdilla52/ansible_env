@@ -1,0 +1,11 @@
+font-family = JetBrains Mono
+font-size = 13
+background = 1e1f22
+foreground = bcbec4
+cursor-color = d7dae0
+selection-background = 214283
+selection-foreground = ffffff
+window-padding-x = 10
+window-padding-y = 8
+scrollback-limit = 67108864
+command = /usr/bin/fish
